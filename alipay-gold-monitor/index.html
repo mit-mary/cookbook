@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>支付宝黄金实时监测</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <article class="hero-card">
+          <p class="eyebrow"><span class="pulse"></span>Alipay Gold Monitor</p>
+          <h1>支付宝黄金价格实时监测</h1>
+          <p class="hero-copy">
+            以支付宝黄金基金场景为原型，实时刷新金价、估算买卖金额，并管理模拟持仓。
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" data-quick-buy="1">一键买入 1 克</button>
+            <button class="secondary-button" type="button" data-quick-sell="0.5">卖出 0.5 克</button>
+          </div>
+        </article>
+
+        <article class="panel quote-card" aria-live="polite">
+          <div>
+            <div class="quote-label">
+              <span>当前金价</span>
+              <span id="market-status">实时模拟行情</span>
+            </div>
+            <div id="current-price" class="quote-price">--</div>
+            <span id="price-direction" class="quote-change up">--</span>
+          </div>
+          <div class="ticker">
+            <div><span>买入报价</span><strong id="buy-quote">--</strong></div>
+            <div><span>卖出报价</span><strong id="sell-quote">--</strong></div>
+            <div><span>更新时间</span><strong id="updated-at">--</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>账户概览</h2>
+              <p>同步展示可用余额、黄金持仓、资产估值与浮动盈亏。</p>
+            </div>
+          </div>
+          <div class="account-grid">
+            <article class="account-card">
+              <span>可用余额</span>
+              <strong id="cash-balance">--</strong>
+            </article>
+            <article class="account-card">
+              <span>黄金持仓</span>
+              <strong id="gold-holding">--</strong>
+            </article>
+            <article class="account-card">
+              <span>黄金市值</span>
+              <strong id="market-value">--</strong>
+            </article>
+            <article class="account-card">
+              <span>资产合计</span>
+              <strong id="total-value">--</strong>
+            </article>
+            <article class="account-card">
+              <span>持仓成本</span>
+              <strong id="avg-cost">--</strong>
+            </article>
+            <article class="account-card">
+              <span>累计盈亏</span>
+              <strong id="profit-loss">--</strong>
+            </article>
+          </div>
+
+          <div class="panel-header orders-header">
+            <div>
+              <h2>订单记录</h2>
+              <p>每次模拟买卖都会记录成交价格、克重和金额。</p>
+            </div>
+          </div>
+          <ol id="order-list" class="orders"></ol>
+        </div>
+
+        <form id="trade-form" class="panel trade-card">
+          <div class="panel-header">
+            <div>
+              <h2>买入 / 卖出</h2>
+              <p>输入克重后按当前报价模拟成交。</p>
+            </div>
+          </div>
+          <div class="trade-tabs" role="group" aria-label="交易方向">
+            <button type="button" class="trade-tab active buy" data-side="buy">买入</button>
+            <button type="button" class="trade-tab sell" data-side="sell">卖出</button>
+          </div>
+          <div class="form-row">
+            <label for="trade-grams">交易克重</label>
+            <div class="input-wrap">
+              <input id="trade-grams" type="number" min="0.01" step="0.01" value="1" />
+              <span>克</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="alert-price">预警目标价</label>
+            <div class="input-wrap">
+              <input id="alert-price" type="number" min="1" step="0.01" value="735" />
+              <span>元/克</span>
+            </div>
+          </div>
+          <div id="trade-preview" class="summary-box">--</div>
+          <div id="alert-box" class="summary-box">正在监测目标价...</div>
+          <button id="submit-trade" class="trade-submit" type="submit">确认买入</button>
+          <p id="trade-message" class="notice" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <p class="disclaimer">
+        本应用为模拟演示，不连接支付宝真实账户或真实交易接口；真实买卖请以支付宝 App 内展示和官方交易规则为准。
+      </p>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
