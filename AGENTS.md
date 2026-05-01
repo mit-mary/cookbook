@@ -22,3 +22,5 @@ This is a **cookbook / examples** repository — not a monorepo or a single appl
 - The `agent-kanban` project has `pnpm.onlyBuiltDependencies: ["sqlite3"]` in its `package.json`. Warnings about ignored build scripts for `msw`, `sharp`, `unrs-resolver` are expected and harmless.
 - **nvm** is used for Node.js version management. Source it before running commands: `. "$HOME/.nvm/nvm.sh"`.
 - **Bun** is installed at `~/.bun/bin/bun`. It is added to PATH via `~/.bashrc`.
+- The **quickstart** and **coding-agent-cli** are CLI tools that exit after one run; they do not have persistent dev servers. The two Next.js apps (app-builder, agent-kanban) are the primary services to run during development.
+- The App Builder's `pnpm dev` spawns child Vite dev servers dynamically per session — these are managed by the app, not by the developer.
