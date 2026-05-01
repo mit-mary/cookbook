@@ -16,6 +16,10 @@ A minimal Node.js example that creates a local agent, sends one prompt, and stre
 
 A web app for spinning up agents to scaffold new projects and iterate on ideas in a sandboxed cloud environment.
 
+### [AI revenue platform](sdk/ai-revenue-platform)
+
+A legal AI SaaS landing page MVP for selling compliant lead generation, content operations, and ROI reporting to service businesses.
+
 ### [Kanban board](sdk/agent-kanban)
 
 A kanban board for viewing Cursor Cloud Agents, grouping them by status or repository, previewing artifacts, and creating new cloud agents from a repository and prompt.
